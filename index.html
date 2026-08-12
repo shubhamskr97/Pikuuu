@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Piku 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #fff0f5;
+      --card-bg: #ffffff;
+      --accent-pink: #ff6b8b;
+      --soft-pink: #ffb6c1;
+      --text-dark: #4a4a4a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe6ea 0%, #fff0f3 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Floating background elements */
+    .bg-heart {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.5;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Container Card */
+    .card {
+      background: var(--card-bg);
+      border-radius: 30px;
+      padding: 30px 25px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(255, 107, 139, 0.15);
+      position: relative;
+      z-index: 10;
+      border: 4px solid #fff;
+    }
+
+    /* Sticker Styles */
+    .kitten-img {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      margin-bottom: 15px;
+      animation: bounce 2s infinite alternate;
+    }
+
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--accent-pink);
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .shayari {
+      font-style: italic;
+      color: #666;
+      background: #fff5f7;
+      padding: 12px 15px;
+      border-radius: 15px;
+      margin: 15px 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      border-left: 4px solid var(--accent-pink);
+    }
+
+    .main-text {
+      color: var(--text-dark);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    /* Interactive Game Area */
+    .game-box {
+      background: #fff0f3;
+      border-radius: 20px;
+      padding: 15px;
+      margin: 20px 0;
+      position: relative;
+    }
+
+    .game-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      color: var(--accent-pink);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 18px;
+      background: #ffd6e0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 15px;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff8fa3, #ff6b8b);
+      transition: width 0.3s ease;
+    }
+
+    .game-canvas {
+      width: 100%;
+      height: 160px;
+      background: #ffffff;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px dashed var(--soft-pink);
+    }
+
+    .treat {
+      position: absolute;
+      font-size: 1.8rem;
+      user-select: none;
+      cursor: pointer;
+      animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 15px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-yes {
+      background: var(--accent-pink);
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 107, 139, 0.4);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.05);
+      background: #e65c7b;
+    }
+
+    .btn-no {
+      background: #f0f0f0;
+      color: #777;
+      position: relative;
+    }
+
+    /* Final Forgiven State */
+    .forgiven-box {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      z-index: 100;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <!-- Main Header & Kitten -->
+    <img id="kittenSticker" class="kitten-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYzJsdjF5OHB5dGNjc3Ayc29xMGRycDFodW04OWtueTFpM2h6YnpieSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1d9Q8ZE3qE/giphy.gif" alt="Cute Apology Kitten" />
+    
+    <h1 id="heading">Sorry Piku! 🥺</h1>
+    
+    <p class="main-text" id="subtext">
+      Sorry Piku for yesterday, I'm an idiot.
+    </p>
+
+    <div class="shayari" id="shayariBox">
+      "Chhote se kasoor pe aise hi khada,<br>ruthey to huzur the meri kya khaya" 🌸
+    </div>
+
+    <p class="main-text" style="font-size: 0.95rem; color: #ff6b8b;">
+      You are the most beautiful and bestest ever person of my life. No gussu please? 💕
+    </p>
+
+    <!-- Mini Game: Fill the Forgiveness Meter -->
+    <div class="game-box" id="gameArea">
+      <div class="game-title">Tap the floating sorries & hearts to fill Piku's Forgiveness Meter! ✨</div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="game-canvas" id="canvas">
+        <span style="position: absolute; top: 40%; left: 20%; color: #bbb; font-size: 0.85rem;" id="gameHint">Tap items as they pop up! 👇</span>
+      </div>
+    </div>
+
+    <!-- Interactive Buttons -->
+    <div class="btn-group" id="btnGroup">
+      <button class="btn-yes" id="yesBtn" onclick="acceptForgiveness()">I Forgive You 💕</button>
+      <button class="btn-no" id="noBtn" onmouseover="runAway()" onclick="runAway()">Still Mad 😤</button>
+    </div>
+
+    <!-- Final Message Revealed -->
+    <div class="forgiven-box" id="forgivenBox">
+      <img class="kitten-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbTBzaGNsdDFreThmdm9mczNudWwwOGlscWFxeWhicXFqdnd4bXRxZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" alt="Happy Kitten" />
+      <h1>Yay! Thank You Piku! 🎉</h1>
+      <p class="main-text">
+        I promise no more stupidity! You're the best ever! 💖✨
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Floating background hearts
+    function createBgHearts() {
+      const hearts = ['🌸', '💖', '✨', '🥺', '🐾'];
+      const heart = document.createElement('div');
+      heart.classList.add('bg-heart');
+      heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createBgHearts, 500);
+
+    // Mini Game Logic
+    let score = 0;
+    const targetScore = 5;
+    const canvas = document.getElementById('canvas');
+    const progressBar = document.getElementById('progressBar');
+    const gameHint = document.getElementById('gameHint');
+    const treats = ['🌸', '💖', '🧸', '🍪', '✨'];
+
+    function spawnTreat() {
+      if (score >= targetScore) return;
+
+      const treat = document.createElement('div');
+      treat.classList.add('treat');
+      treat.innerText = treats[Math.floor(Math.random() * treats.length)];
+
+      const x = Math.random() * (canvas.clientWidth - 40);
+      const y = Math.random() * (canvas.clientHeight - 40);
+
+      treat.style.left = x + 'px';
+      treat.style.top = y + 'px';
+
+      treat.onclick = () => {
+        if (gameHint) gameHint.style.display = 'none';
+        score++;
+        progressBar.style.width = (score / targetScore * 100) + '%';
+        treat.remove();
+
+        if (score >= targetScore) {
+          canvas.innerHTML = "<div style='padding-top:50px; font-weight:bold; color:#ff6b8b;'>Meter Full! 100% Forgiven ❤️</div>";
+        } else {
+          setTimeout(spawnTreat, 300);
+        }
+      };
+
+      canvas.appendChild(treat);
+
+      setTimeout(() => {
+        if (treat.parentNode) {
+          treat.remove();
+          if (score < targetScore) spawnTreat();
+        }
+      }, 1800);
+    }
+
+    spawnTreat();
+
+    // Runaway "Still Mad" Button
+    function runAway() {
+      const noBtn = document.getElementById('noBtn');
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 100 - 50;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // Accept Forgiveness
+    function acceptForgiveness() {
+      document.getElementById('heading').style.display = 'none';
+      document.getElementById('subtext').style.display = 'none';
+      document.getElementById('shayariBox').style.display = 'none';
+      document.getElementById('gameArea').style.display = 'none';
+      document.getElementById('btnGroup').style.display = 'none';
+      document.getElementById('kittenSticker').style.display = 'none';
+
+      document.getElementById('forgivenBox').style.display = 'block';
+
+      // Confetti burst
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti-piece');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = ['#ff6b8b', '#ffb6c1', '#ffd166', '#a8edd5'][Math.floor(Math.random() * 4)];
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
